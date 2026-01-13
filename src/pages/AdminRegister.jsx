@@ -19,7 +19,7 @@
 //     setLoading(true);
 
 //     try {
-//       const response = await fetch('http://194.164.148.244:4062/api/admin/register', {
+//       const response = await fetch('http://31.97.206.144:4072/api/admin/register', {
 //         method: 'POST',
 //         headers: { 'Content-Type': 'application/json' },
 //         body: JSON.stringify(formData),
@@ -42,7 +42,7 @@
 //   return (
 //     <div
 //       style={{
-//         background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+//         background: 'linear-gradient(135deg, #20c997 0%, #0ba360 100%)',
 //         minHeight: '100vh',
 //         display: 'flex',
 //         alignItems: 'center',
@@ -166,7 +166,7 @@
 //                   <p className="text-muted mb-0">
 //                     Already have an account?{' '}
 //                     <span
-//                       className="text-primary fw-bold"
+//                       className="text-teal fw-bold"
 //                       style={{
 //                         cursor: 'pointer',
 //                         background: 'linear-gradient(to right, #6f42c1, #6610f2)',

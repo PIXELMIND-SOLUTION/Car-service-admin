@@ -120,7 +120,7 @@ const Staff = () => {
 
   const fetchStaff = async () => {
     try {
-      const res = await fetch('http://194.164.148.244:4062/api/admin/getallstaffs');
+      const res = await fetch('http://31.97.206.144:4072/api/admin/getallstaffs');
       if (!res.ok) throw new Error('Failed to fetch staff');
       const data = await res.json();
       // Reverse order (newest first)
@@ -193,8 +193,8 @@ const Staff = () => {
     try {
       const method = editingStaff ? 'PUT' : 'POST';
       const url = editingStaff
-        ? `http://194.164.148.244:4062/api/admin/updatestaff/${editingStaff._id}`
-        : 'http://194.164.148.244:4062/api/admin/addstaff';
+        ? `http://31.97.206.144:4072/api/admin/updatestaff/${editingStaff._id}`
+        : 'http://31.97.206.144:4072/api/admin/addstaff';
 
       const payload = {
         ...formData,
@@ -221,7 +221,7 @@ const Staff = () => {
     if (!window.confirm('Are you sure you want to delete this staff member?')) return;
     try {
       const res = await fetch(
-        `http://194.164.148.244:4062/api/admin/deletestaff/${id}`,
+        `http://31.97.206.144:4072/api/admin/deletestaff/${id}`,
         { method: 'DELETE' }
       );
       if (!res.ok) throw new Error('Failed to delete staff');
@@ -309,9 +309,9 @@ const Staff = () => {
       <div className='d-flex justify-content-between align-items-center mb-4'>
         <h2 className="mb-0">Staff Members</h2>
         <div>
-          <Button variant="primary" onClick={openAddModal}>
+          <button className="btn btn-teal" onClick={openAddModal}>
             <i className="fas fa-plus me-2"></i>Add Staff
-          </Button>
+          </button>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 .sidebar {
   width: 250px;
   height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #20c997 0%, #0ba360 100%);
   color: white;
   position: fixed;
   top: 0;
@@ -61,7 +61,7 @@
   position: fixed;
   bottom: 20px;
   left: 20px;
-  background: #667eea;
+  background: #20c997;
   color: white;
   border: none;
   width: 40px;
@@ -103,7 +103,7 @@
 
 .menu-item.active {
   background: white;
-  color: #764ba2;
+  color: #0ba360;
   font-weight: 500;
 }
 
@@ -140,4 +140,65 @@
 .menu-item:hover .tooltip {
   opacity: 1;
   visibility: visible;
+}
+
+/* ============================
+   SERVICES DROPDOWN SUBMENU
+============================ */
+
+.submenu {
+  padding-left: 50px; /* indentation inside sidebar */
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+}
+
+.submenu-item {
+  color: #e8fdf5;
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  display: block;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.submenu-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* Active submenu */
+.submenu-item.active {
+  background: white;
+  color: #0ba360;
+  font-weight: 600;
+}
+
+/* Dropdown arrow alignment */
+.dropdown-arrow {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+/* Collapsed mode → hide submenu completely */
+.sidebar.collapsed .submenu {
+  display: none;
+}
+
+.submenu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.submenu-icon {
+  font-size: 1rem;
+  min-width: 20px;
+  display: flex;
+  justify-content: center;
 }

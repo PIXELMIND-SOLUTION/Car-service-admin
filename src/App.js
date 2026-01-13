@@ -14,6 +14,12 @@ import Notifications from './pages/Notifications';
 import Settings from './pages/Settings';
 import Staff from './pages/Staff';
 import PrivateRoute from './components/PrivateRoute'; // import your new private route
+import AdminBrand from './Service/AdminBrand';
+import AdminServiceCars from './Service/AdminserviceCars';
+import MaintenanceSettings from './pages/Maintainance';
+import AdminServiceNames from './Service/AdminServiceNames';
+import AdminCreateServicePlan from './Service/AdminCreateServicePlan';
+import AdminServicePlans from './Service/AdminServicePlans';
 
 function App() {
   return (
@@ -35,6 +41,12 @@ function App() {
             <Route path="banners" element={<AdminBannerManager />} />
             <Route path="notifications" element={<Notifications />} />
             <Route path="settings" element={<Settings />} />
+            <Route path='maintainace'  element={<MaintenanceSettings/>} />
+            <Route path="services/brand" element={<AdminBrand />} />
+            <Route path="services/carnames" element={<AdminServiceCars/>} />
+            <Route path="services/services" element={<AdminServiceNames/>} /> 
+            <Route path="services/createserviceplan" element={<AdminCreateServicePlan/>} />
+            <Route path="services/serviceplans" element={<AdminServicePlans/>} />
           </Route>
         </Route>
       </Routes>

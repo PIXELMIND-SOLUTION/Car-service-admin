@@ -16,7 +16,7 @@ const TopNavbar = ({ onToggleSidebar }) => {
   useEffect(() => {
     const fetchNotifications = async () => {
       try {
-        const response = await axios.get('http://194.164.148.244:4062/api/admin/allnotifications');
+        const response = await axios.get('http://31.97.206.144:4072/api/admin/allnotifications');
         if (response.data?.notifications) {
           setNotifications(response.data.notifications);
         }
@@ -48,7 +48,7 @@ const TopNavbar = ({ onToggleSidebar }) => {
         </button>
 
         {/* Brand name */}
-        <Navbar.Brand className="fw-bold text-primary m-0">
+        <Navbar.Brand className="fw-bold text-teal m-0">
           Admin Panel
         </Navbar.Brand>
 
@@ -64,7 +64,7 @@ const TopNavbar = ({ onToggleSidebar }) => {
                 className="position-relative border-0"
                 id="notification-dropdown"
               >
-                <BellFill size={20} className="text-primary" />
+                <BellFill size={20} className="text-teal" />
                 {notifications.length > 0 && (
                   <Badge
                     bg="danger"
@@ -100,7 +100,7 @@ const TopNavbar = ({ onToggleSidebar }) => {
                     <Dropdown.Divider />
                     <Dropdown.Item
                       onClick={() => navigate('/admin/notifications')}
-                      className="text-center text-primary fw-semibold"
+                      className="text-center text-teal fw-semibold"
                     >
                       View All
                     </Dropdown.Item>

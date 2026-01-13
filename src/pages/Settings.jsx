@@ -33,7 +33,7 @@ const Settings = () => {
 
   const fetchAdminProfile = async () => {
     try {
-      const res = await axios.get(`http://194.164.148.244:4062/api/admin/profileadmin/${userId}`);
+      const res = await axios.get(`http://31.97.206.144:4072/api/admin/profileadmin/${userId}`);
       const data = res.data.admin;
       setAdminData({
         name: data.name || '',
@@ -89,7 +89,7 @@ const Settings = () => {
 
     try {
       const response = await axios.put(
-        `http://194.164.148.244:4062/api/admin/updateadmin/${userId}`,
+        `http://31.97.206.144:4072/api/admin/updateadmin/${userId}`,
         payload,
         {
           headers: {
@@ -129,13 +129,13 @@ const Settings = () => {
       <div className="row justify-content-center">
         <div className="col-lg-8 col-md-10">
           <div className="card shadow-sm">
-            <div className="card-header bg-primary text-white text-center">
+            <div className="card-header bg-teal text-white text-center">
               <h4 className="mb-0">Admin Settings</h4>
             </div>
             <div className="card-body">
               {loading ? (
                 <div className="text-center">
-                  <div className="spinner-border text-primary" role="status" />
+                  <div className="spinner-border text-teal" role="status" />
                   <p className="mt-2 mb-0">Loading profile...</p>
                 </div>
               ) : (

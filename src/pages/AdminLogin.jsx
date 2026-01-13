@@ -24,7 +24,7 @@ const AdminLogin = () => {
     setLoading(true);
 
     try {
-      const response = await fetch('http://194.164.148.244:4062/api/admin/login', {
+      const response = await fetch('http://31.97.206.144:4072/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mobile, password }),
@@ -54,26 +54,39 @@ const AdminLogin = () => {
 
   return (
     <div
+      className="position-relative"
       style={{
-        backgroundImage: 'url("/carback.jpg")',
+        backgroundImage: 'url("/car.png")',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '20px'
+        padding: '20px',
       }}
     >
-      <Container>
+      {/* Glassy Overlay */}
+      <div
+        className="position-absolute top-0 start-0 w-100 h-100"
+        style={{
+          background: 'rgba(255, 255, 255, 0.2)',
+          backdropFilter: 'blur(10px)',
+          WebkitBackdropFilter: 'blur(10px)',
+        }}
+      ></div>
+
+      <Container className="position-relative" style={{ zIndex: 2 }}>
         <Row className="justify-content-center">
           <Col xs={12} sm={10} md={8} lg={6} xl={5}>
             <Card
               className="shadow-lg border-0"
               style={{
-                borderRadius: '15px',
-                backgroundColor: 'rgba(255, 255, 255, 0.75)',
-                overflow: 'hidden'
+                borderRadius: '18px',
+                background: 'rgba(255, 255, 255, 0.25)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255,255,255,0.4)',
               }}
             >
               <Card.Body className="p-4 p-sm-5">
@@ -81,14 +94,16 @@ const AdminLogin = () => {
                   <h3
                     className="fw-bold"
                     style={{
-                      background: 'linear-gradient(to right, #6f42c1, #6610f2)',
+                      background: 'linear-gradient(to right, #0d9488, #14b8a6)',
                       WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent'
+                      WebkitTextFillColor: 'transparent',
                     }}
                   >
-                    Admin Portal
+                    Admin Panel
                   </h3>
-                  <p className="text-muted">Sign in to your admin account</p>
+                  <p className="text-dark fw-semibold opacity-75">
+                    Sign in to continue
+                  </p>
                 </div>
 
                 {error && (
@@ -98,10 +113,15 @@ const AdminLogin = () => {
                 )}
 
                 <Form onSubmit={handleSubmit}>
+                  {/* Mobile Number */}
                   <Form.Group controlId="mobile" className="mb-3">
-                    <Form.Label className="text-muted">Mobile Number</Form.Label>
+                    <Form.Label className="fw-semibold text-dark">
+                      Mobile Number
+                    </Form.Label>
                     <div className="input-group">
-                      <span className="input-group-text bg-light border-end-0">+91</span>
+                      <span className="input-group-text bg-white border-end-0">
+                        +91
+                      </span>
                       <Form.Control
                         type="tel"
                         placeholder="Enter mobile number"
@@ -109,32 +129,41 @@ const AdminLogin = () => {
                         onChange={(e) => setMobile(e.target.value)}
                         required
                         className="border-start-0"
-                        style={{ height: '50px' }}
+                        style={{
+                          height: '50px',
+                          background: 'rgba(255,255,255,0.7)',
+                        }}
                       />
                     </div>
                   </Form.Group>
 
+                  {/* Password */}
                   <Form.Group controlId="password" className="mb-4">
-                    <Form.Label className="text-muted">Password</Form.Label>
+                    <Form.Label className="fw-semibold text-dark">
+                      Password
+                    </Form.Label>
                     <Form.Control
                       type="password"
                       placeholder="Enter password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      style={{ height: '50px' }}
+                      style={{
+                        height: '50px',
+                        background: 'rgba(255,255,255,0.7)',
+                      }}
                     />
                   </Form.Group>
 
+                  {/* Button */}
                   <Button
                     type="submit"
-                    variant="primary"
-                    className="w-100 py-3 mt-2 rounded-pill border-0"
+                    className="w-100 py-3 mt-2 rounded-pill border-0 text-white fw-bold shadow"
                     disabled={loading}
                     style={{
-                      background: 'linear-gradient(to right, #6f42c1, #6610f2)',
-                      fontWeight: '600',
-                      letterSpacing: '0.5px'
+                      background:
+                        'linear-gradient(to right, #0d9488, #14b8a6, #2dd4bf)',
+                      letterSpacing: '0.5px',
                     }}
                   >
                     {loading ? (

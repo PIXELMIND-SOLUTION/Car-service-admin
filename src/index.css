@@ -1,4 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
 .table-header th{
-  background: linear-gradient(135deg, #667eea 0%, #667eea 100%) !important;
+  background: linear-gradient(135deg, #20c997 0%, #20c997 100%) !important;
   color: white !important;
+}
+
+.text-teal {
+  color: #20c997 !important;
+}
+
+.btn-teal {
+  background-color: #20c997 !important;
+  border-color: #20c997 !important;
+  color: white !important;
+}
+
+.bg-teal {
+  background-color: #20c997 !important;
 }

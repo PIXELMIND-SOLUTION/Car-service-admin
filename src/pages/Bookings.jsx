@@ -55,7 +55,7 @@ const Bookings = () => {
 
   const fetchBookings = async () => {
     try {
-      const response = await axios.get("http://194.164.148.244:4062/api/staff/allbookings");
+      const response = await axios.get("http://31.97.206.144:4072/api/staff/allbookings");
       if (response.data?.bookings) {
         // Reverse order (newest first)
         const reversed = (response.data.bookings || []).reverse();
@@ -73,7 +73,7 @@ const Bookings = () => {
       const existingBooking = bookings.find(b => b._id === bookingId);
 
       // Then fetch the detailed booking info
-      const response = await axios.get(`http://194.164.148.244:4062/api/staff/singlebooking/${bookingId}`);
+      const response = await axios.get(`http://31.97.206.144:4072/api/staff/singlebooking/${bookingId}`);
 
       if (response.data?.booking) {
         // Combine the data from both sources
@@ -108,10 +108,10 @@ const Bookings = () => {
       const { _id, status, paymentStatus, editedAmount } = selectedBooking;
 
       // Update booking status
-      await axios.put(`http://194.164.148.244:4062/api/admin/statusbookings/${_id}`, { status });
+      await axios.put(`http://31.97.206.144:4072/api/admin/statusbookings/${_id}`, { status });
 
       // Update payment status and amount
-      await axios.put(`http://194.164.148.244:4062/api/admin/payment-status/${_id}`, {
+      await axios.put(`http://31.97.206.144:4072/api/admin/payment-status/${_id}`, {
         paymentStatus,
         amount: editedAmount
       });
@@ -128,7 +128,7 @@ const Bookings = () => {
   const handleDelete = async (bookingId) => {
     if (window.confirm("Are you sure you want to delete this booking?")) {
       try {
-        await axios.delete(`http://194.164.148.244:4062/api/admin/deletebooking/${bookingId}`);
+        await axios.delete(`http://31.97.206.144:4072/api/admin/deletebooking/${bookingId}`);
         fetchBookings();
         toast.success("Booking deleted successfully!");
       } catch (error) {
@@ -162,6 +162,7 @@ const Bookings = () => {
   const indexOfLastBooking = currentPage * bookingsPerPage;
   const indexOfFirstBooking = indexOfLastBooking - bookingsPerPage;
   const currentBookings = filteredBookings.slice(indexOfFirstBooking, indexOfLastBooking);
+  console.log('Current Bookings:', currentBookings);
   const totalPages = Math.ceil(filteredBookings.length / bookingsPerPage);
 
   const renderPagination = () => {
@@ -233,7 +234,7 @@ const Bookings = () => {
       const detailedBookings = await Promise.all(
         bookings.map(async (booking) => {
           try {
-            const response = await axios.get(`http://194.164.148.244:4062/api/staff/singlebooking/${booking._id}`);
+            const response = await axios.get(`http://31.97.206.144:4072/api/staff/singlebooking/${booking._id}`);
             return {
               ...response.data.booking,
               delayedPaymentProof: booking.delayedPaymentProof // Include from all bookings API
@@ -517,14 +518,14 @@ const Bookings = () => {
             <div className="row">
               {/* Left Column - User Information */}
               <div className="col-md-6">
-                <h5 className="text-primary">User Information</h5>
+                <h5 className="text-teal">User Information</h5>
                 <div className="mb-3">
                   <p><strong>Name:</strong> {bookingDetails.userId?.name || 'N/A'}</p>
                   <p><strong>Email:</strong> {bookingDetails.userId?.email || 'N/A'}</p>
                   <p><strong>Mobile:</strong> {bookingDetails.userId?.mobile || 'N/A'}</p>
                 </div>
 
-                <h5 className="mt-4 text-primary">Document Status</h5>
+                <h5 className="mt-4 text-teal">Document Status</h5>
                 <div className="mb-3">
                   <p>
                     <strong>Aadhar Card:</strong>
@@ -552,7 +553,7 @@ const Bookings = () => {
                   </p>
                 </div>
 
-                <h5 className="mt-4 text-primary">Document Images</h5>
+                <h5 className="mt-4 text-teal">Document Images</h5>
                 <div className="mb-3">
                   {bookingDetails.userId?.documents?.aadharCard?.url && (
                     <div className="mb-3">
@@ -587,7 +588,7 @@ const Bookings = () => {
 
               {/* Right Column - Booking & Car Information */}
               <div className="col-md-6">
-                <h5 className="text-primary">Booking Information</h5>
+                <h5 className="text-teal">Booking Information</h5>
                 <div className="mb-3">
                   <p><strong>Booking ID:</strong> {bookingDetails._id}</p>
                   <p><strong>Status:</strong>
@@ -606,7 +607,7 @@ const Bookings = () => {
                   <p><strong>Last Updated:</strong> {new Date(bookingDetails.updatedAt).toLocaleString()}</p>
                 </div>
 
-                <h5 className="mt-4 text-primary">Rental Details</h5>
+                <h5 className="mt-4 text-teal">Rental Details</h5>
                 <div className="mb-3">
                   <p><strong>Dates:</strong> {new Date(bookingDetails.rentalStartDate).toLocaleDateString()} to {new Date(bookingDetails.rentalEndDate).toLocaleDateString()}</p>
                   <p><strong>Timings:</strong> {bookingDetails.from} - {bookingDetails.to}</p>
@@ -619,7 +620,7 @@ const Bookings = () => {
 
                 {bookingDetails.delayedPaymentProof && (
                   <>
-                    <h5 className="mt-4 text-primary">Delayed Payment Proof</h5>
+                    <h5 className="mt-4 text-teal">Delayed Payment Proof</h5>
                     <div className="mb-3">
                       <img
                         src={bookingDetails.delayedPaymentProof.url}
@@ -634,7 +635,7 @@ const Bookings = () => {
                   </>
                 )}
 
-                <h5 className="mt-4 text-primary">Car Information</h5>
+                <h5 className="mt-4 text-teal">Car Information</h5>
                 <div className="mb-3">
                   <p><strong>Name:</strong> {bookingDetails.car?.carName}</p>
                   <p><strong>Model:</strong> {bookingDetails.car?.model}</p>
@@ -649,7 +650,7 @@ const Bookings = () => {
                   <p><strong>Running Status:</strong> {bookingDetails.car?.runningStatus}</p>
                 </div>
 
-                <h5 className="mt-4 text-primary">Pricing</h5>
+                <h5 className="mt-4 text-teal">Pricing</h5>
                 <div className="mb-3">
                   <p><strong>Price/Hour:</strong> ₹{bookingDetails.car?.pricePerHour}</p>
                   <p><strong>Price/Day:</strong> ₹{bookingDetails.car?.pricePerDay}</p>
@@ -659,7 +660,7 @@ const Bookings = () => {
                   <p><strong>Delay/Day:</strong> ₹{bookingDetails.car?.delayPerDay}</p>
                 </div>
 
-                <h5 className="mt-4 text-primary">Car Images</h5>
+                <h5 className="mt-4 text-teal">Car Images</h5>
                 <div className="d-flex flex-wrap mb-3">
                   {bookingDetails.car?.carImage?.length > 0 ? (
                     bookingDetails.car.carImage.map((img, idx) => (
@@ -676,7 +677,7 @@ const Bookings = () => {
                   )}
                 </div>
 
-                <h5 className="mt-4 text-primary">Car Pickup Images</h5>
+                <h5 className="mt-4 text-teal">Car Pickup Images</h5>
                 <div className="d-flex flex-wrap mb-3">
                   {bookingDetails.carImagesBeforePickup?.length > 0 ? (
                     bookingDetails.carImagesBeforePickup.map((img, idx) => (
@@ -693,7 +694,7 @@ const Bookings = () => {
                   )}
                 </div>
 
-                <h5 className="mt-4 text-primary">Car Return Images</h5>
+                <h5 className="mt-4 text-teal">Car Return Images</h5>
                 <div className="d-flex flex-wrap mb-3">
                   {bookingDetails.carReturnImages?.length > 0 ? (
                     bookingDetails.carReturnImages.map((img, idx) => (
@@ -710,7 +711,7 @@ const Bookings = () => {
                   )}
                 </div>
 
-                <h5 className="mt-4 text-primary">Deposit Proof</h5>
+                <h5 className="mt-4 text-teal">Deposit Proof</h5>
                 <div className="d-flex flex-wrap mb-3">
                   {bookingDetails.depositeProof?.length > 0 ? (
                     bookingDetails.depositeProof.map((proof, idx) => (

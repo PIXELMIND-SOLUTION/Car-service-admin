@@ -54,10 +54,10 @@ const Dashboard = () => {
     const fetchDashboardData = async () => {
       try {
         const [userRes, vehicleRes, bookingRes, staffRes] = await Promise.all([
-          axios.get('http://194.164.148.244:4062/api/admin/allusers'),
-          axios.get('http://194.164.148.244:4062/api/car/get-cars'),
-          axios.get('http://194.164.148.244:4062/api/staff/allbookings'),
-          axios.get('http://194.164.148.244:4062/api/admin/getallstaffs'),
+          axios.get('http://31.97.206.144:4072/api/admin/allusers'),
+          axios.get('http://31.97.206.144:4072/api/car/get-cars'),
+          axios.get('http://31.97.206.144:4072/api/staff/allbookings'),
+          axios.get('http://31.97.206.144:4072/api/admin/getallstaffs'),
         ]);
 
         const users = userRes.data.users || [];
@@ -233,15 +233,15 @@ const Dashboard = () => {
 
   return (
     <Container fluid className="px-4 py-3">
-      <h2 className="mb-4 fw-bold text-primary text-center">Admin Dashboard</h2>
+      <h2 className="mb-4 fw-bold text-teal text-center">Admin Dashboard</h2>
 
       {/* Summary Cards */}
       <Row className="g-4 mb-4">
         <Col md={3}>
           <Card className="shadow-sm border-0">
             <Card.Body className="p-3 d-flex align-items-center">
-              <div className="bg-primary bg-opacity-10 p-3 rounded me-3">
-                <FaUsers size={24} className="text-primary" />
+              <div className="bg-teal bg-opacity-10 p-3 rounded me-3">
+                <FaUsers size={24} className="text-teal" />
               </div>
               <div>
                 <Card.Title className="text-muted mb-1">Total Users</Card.Title>

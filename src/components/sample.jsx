@@ -41,9 +41,9 @@ const Dashboard = () => {
     const fetchDashboardData = async () => {
       try {
         const [usersRes, vehiclesRes, bookingsRes] = await Promise.all([
-          axios.get('http://194.164.148.244:4062/api/admin/allusers'),
-          axios.get('http://194.164.148.244:4062/api/car/get-cars'),
-          axios.get('http://194.164.148.244:4062/api/staff/allbookings')
+          axios.get('http://31.97.206.144:4072/api/admin/allusers'),
+          axios.get('http://31.97.206.144:4072/api/car/get-cars'),
+          axios.get('http://31.97.206.144:4072/api/staff/allbookings')
         ]);
 
         const userData = usersRes.data.users;
